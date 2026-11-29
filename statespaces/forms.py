@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
 
-from .models import Customer
+from .models import Customer, Reservation, Venue
 
 class RegisterForm(UserCreationForm):
     first_name = forms.CharField(max_length=255)
@@ -31,4 +31,29 @@ class RegisterForm(UserCreationForm):
         return customer
 
 class LoginForm(AuthenticationForm):
-    username = forms.CharField(label='Customer ID') # changes label from username to Customer ID
+    username = forms.CharField(label='Customer ID')
+
+
+class ReservationForm(forms.ModelForm):
+    participant_count = forms.IntegerField(min_value=1, label='Number of participants')
+
+    class Meta:
+        model = Reservation
+        fields = ['venue', 'participant_count', 'start_date_time', 'end_date_time']
+        labels = {
+            'start_date_time': 'From',
+            'end_date_time': 'To',
+        }
+        widgets = {
+            'start_date_time': forms.DateTimeInput(
+                attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
+            'end_date_time': forms.DateTimeInput(
+                attrs={'type': 'datetime-local'}, format='%Y-%m-%dT%H:%M'),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.fields['venue'].queryset = (
+            Venue.objects.select_related('building').order_by('venue_name'))
+        self.fields['venue'].label_from_instance = lambda v: (
+            f"{v.venue_name} ({v.venue_type}, capacity {v.capacity}) - {v.building.building_name}")
