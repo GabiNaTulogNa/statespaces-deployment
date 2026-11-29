@@ -178,7 +178,6 @@ class Amenity(models.Model):
         return f"{self.amenity_type} ({self.venue})"
 
 class Renovation(models.Model):
-    pk = models.CompositePrimaryKey('venue', 'start_date')
     venue = models.ForeignKey(
         Venue, on_delete=models.CASCADE, related_name='renovations')
     start_date = models.DateField()
@@ -188,6 +187,9 @@ class Renovation(models.Model):
     class Meta:
         db_table = 'renovation'
         constraints = [
+            models.UniqueConstraint(
+                fields=['venue', 'start_date'], name='uq_renovation_venue_start',
+                violation_error_message='This venue already has a renovation starting on that date.'),
             models.CheckConstraint(
                 condition=Q(end_date__isnull=True) | Q(end_date__gte=F('start_date')),
                 name='chk_renovation_dates'),

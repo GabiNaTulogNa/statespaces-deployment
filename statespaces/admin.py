@@ -1,8 +1,6 @@
 from django.contrib import admin
 from .models import (Amenity, Assignment, Building, Customer,
-                     Employee, Reservation, Venue)
+                     Employee, Reservation, Venue, Renovation)
 
-for model in (Building, Venue, Amenity, Employee, Assignment, Customer, Reservation):
+for model in (Building, Venue, Amenity, Employee, Assignment, Customer, Reservation, Renovation):
     admin.site.register(model)
-
-#Renovation is left out because Django 5.2's admin may not support composite-key models. Add Renovation rows from python manage.py shell instead.
