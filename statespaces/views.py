@@ -1,6 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
 
 from .forms import RegisterForm, ReservationForm, VenueSearchForm
 from .models import Customer, Reservation
@@ -71,6 +72,16 @@ def reservation_confirmation(request, pk):
         pk=pk, customer=customer)
     return render(request, 'statespaces/reservation_confirmation.html',
                   {'reservation': reservation})
+
+
+@login_required
+@require_POST
+def reservation_delete(request, pk):
+    customer = get_object_or_404(Customer, user=request.user)
+    reservation = get_object_or_404(Reservation, pk=pk, customer=customer)
+    reservation.delete()
+    messages.success(request, 'Your reservation has been deleted.')
+    return redirect('home')
 
 
 @login_required
