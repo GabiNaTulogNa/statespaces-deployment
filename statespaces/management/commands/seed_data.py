@@ -18,12 +18,16 @@ class Command(BaseCommand):
     help = 'Load sample data for the State Spaces prototype.'
 
     def add_arguments(self, parser):
-        parser.add_argument('--mode', type=str, help="Mode")
+        parser.add_argument('--reset', action='store_true',
+                            help='Delete existing data first, then reload.')
 
     def handle(self, *args, **options):
-        self.stdout.write('seeding data...')
-        run_seed(self, options['mode'])
-        self.stdout.write('done.')
+        if options['reset']:
+            self.clear()
+        elif Building.objects.exists():
+            self.stdout.write(self.style.WARNING(
+                'Data already exists. Run with --reset to reload.'))
+            return
 
         B = {}
         for key, name, street, district in [
@@ -100,7 +104,6 @@ class Command(BaseCommand):
             c.save()
             C[last] = c
 
-
         for cust, vkey, n, start, end in [
             ('Reyes', 'lumina', 25, dt(2024, 8, 24, 9), dt(2024, 8, 25, 17)),
             ('Reyes', 'pantry', 25, dt(2024, 8, 24, 11), dt(2024, 8, 25, 19)),
@@ -115,9 +118,10 @@ class Command(BaseCommand):
             r = Reservation(
                 customer=C[cust], venue=V[vkey], participant_count=n,
                 start_date_time=start, end_date_time=end)
-            r.full_clean()
+            r.full_clean()      
             r.save()
 
+        self.stdout.write(self.style.SUCCESS('Sample data loaded.'))
         for c in C.values():
             self.stdout.write(
                 f"{c.first_name} {c.last_name}: log in with Customer ID "
@@ -131,4 +135,4 @@ class Command(BaseCommand):
         Venue.objects.all().delete()
         Employee.objects.all().delete()
         Building.objects.all().delete()
-        User.objects.filter(customer__isnull=False).delete()
+        User.objects.filter(customer__isnull=False).delete()   
