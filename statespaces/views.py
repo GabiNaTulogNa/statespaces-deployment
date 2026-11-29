@@ -2,7 +2,7 @@ from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
 
-from .forms import RegisterForm, ReservationForm
+from .forms import RegisterForm, ReservationForm, VenueSearchForm
 from .models import Customer, Reservation
 
 
@@ -24,8 +24,15 @@ def register_view(request):
 @login_required
 def reserve_view(request):
     customer = get_object_or_404(Customer, user=request.user)
+    form = None
+    no_results = False
+
     if request.method == 'POST':
-        form = ReservationForm(request.POST)
+        search = VenueSearchForm(request.POST)
+        if not search.is_valid():
+            messages.error(request, 'Please search for a time slot again.')
+            return redirect('reserve')
+        form = ReservationForm(request.POST, venues=search.search())
         if form.is_valid():
             reservation = form.save(commit=False)
             reservation.customer = customer
@@ -33,9 +40,26 @@ def reserve_view(request):
             messages.success(request, 'Your reservation has been saved.')
             return redirect('reservation_confirmation', pk=reservation.pk)
     else:
-        form = ReservationForm()
-    return render(request, 'statespaces/reserve.html',
-                  {'form': form, 'customer': customer})
+        search = VenueSearchForm(request.GET or None)
+        if search.is_bound and search.is_valid():
+            venues = search.search()
+            if venues.exists():
+                form = ReservationForm(venues=venues, initial={
+                    'start_date_time': search.cleaned_data['start_date_time'],
+                    'end_date_time': search.cleaned_data['end_date_time'],
+                })
+            else:
+                no_results = True
+
+    building = search.cleaned_data.get('building') if search.is_valid() else None
+    return render(request, 'statespaces/reserve.html', {
+        'customer': customer,
+        'search': search,
+        'form': form,
+        'no_results': no_results,
+        'building': building,
+        'slot': search.cleaned_data if search.is_valid() else None,
+    })
 
 
 @login_required

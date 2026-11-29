@@ -2,10 +2,27 @@
 {% block title %}Reserve a venue{% endblock %}
 {% block content %}
   <h1>Reserve a venue</h1>
-  <p class="lede">Reserving as {{ customer.first_name }} {{ customer.last_name }}. Pick a venue, the number of participants, and a time slot.</p>
-  <form method="post" class="form">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit" class="press">Reserve</button>
+  <p class="lede">Reserving as {{ customer.first_name }} {{ customer.last_name }}. Choose a building and a time slot to see which venues are free.</p>
+
+  <form method="get" class="form">
+    {{ search.as_p }}
+    <button type="submit" class="press">Search venues</button>
   </form>
+
+  {% if form %}
+    <h2 style="margin-top:32px">Available venues</h2>
+    <p class="lede">
+      {{ form.fields.venue.queryset.count }} venue{{ form.fields.venue.queryset.count|pluralize }} free
+      {% if building %}in {{ building.building_name }}{% endif %}
+      from {{ slot.start_date_time|date:"M j, Y, g:i A" }} to {{ slot.end_date_time|date:"M j, Y, g:i A" }}.
+    </p>
+    <form method="post" class="form">
+      {% csrf_token %}
+      <input type="hidden" name="building" value="{{ building.pk|default:'' }}">
+      {{ form.as_p }}
+      <button type="submit" class="press">Reserve</button>
+    </form>
+  {% elif no_results %}
+    <p class="empty">No venues are available{% if building %} in {{ building.building_name }}{% endif %} for that time slot. Try another time{% if building %} or building{% endif %}.</p>
+  {% endif %}
 {% endblock %}
