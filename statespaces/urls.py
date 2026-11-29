@@ -5,11 +5,15 @@ from . import views
 from .forms import LoginForm
 
 urlpatterns = [
-    path("register/", views.register_view, name="register"),
+    path('', views.reservation_summary, name='home'),
+    path('reserve/', views.reserve_view, name='reserve'),
+    path('reservations/<int:pk>/', views.reservation_confirmation,
+         name='reservation_confirmation'),
+    path('register/', views.register_view, name='register'),
     path(
         'login/',
         LoginView.as_view(template_name='accounts/login.html', authentication_form=LoginForm),
         name='login',
     ),
-    path("logout/", LogoutView.as_view(next_page="login"), name="logout"),
+    path('logout/', LogoutView.as_view(next_page='login'), name='logout'),
 ]
