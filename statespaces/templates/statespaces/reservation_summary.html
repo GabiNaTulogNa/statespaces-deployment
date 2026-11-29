@@ -1,0 +1,38 @@
+{% extends 'statespaces/base.html' %}
+{% block title %}My reservations{% endblock %}
+{% block content %}
+  <h1 class="venue-title">Venue Reservation Summary</h1>
+  <p class="lede">Customer: {{ customer.last_name }}, {{ customer.first_name }}{% if customer.middle_initial %} {{ customer.middle_initial }}.{% endif %} <br>
+    Birth Date: {{ customer.birth_date|date:"F j, Y" }}</p>
+
+  <div class="ledger-wrap">
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th scope="col">Venue</th>
+          <th scope="col">Type</th>
+          <th scope="col">Location</th>
+          <th scope="col">Participants</th>
+          <th scope="col">From</th>
+          <th scope="col">To</th>
+          <th scope="col">Agent</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in reservations %}
+        <tr>
+          <td><div class="venue-cell"><span>{{ r.venue.venue_name }}</span></div></td>
+          <td>{{ r.venue.venue_type }}</td>
+          <td>{{ r.venue.floor }}, {{ r.venue.building.building_name }}, {{ r.venue.building.street }}, {{ r.venue.building.district }}, {{ r.venue.building.city }}</td>
+          <td>{{ r.participant_count }}</td>
+          <td class="when">{{ r.start_date_time|date:"M j, Y, g:i A" }}</td>
+          <td class="when">{{ r.end_date_time|date:"M j, Y, g:i A" }}</td>
+          <td>{% for a in r.venue.assignments.all %}{{ a.employee }}{% if not forloop.last %}, {% endif %}{% empty %}Not assigned yet{% endfor %}</td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="7" class="empty">No reservations yet. <a href="{% url 'reserve' %}">Reserve a venue</a> to get started.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endblock %}

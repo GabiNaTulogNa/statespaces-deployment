@@ -1,0 +1,41 @@
+{% extends 'statespaces/base.html' %}
+{% block title %}Reservation saved{% endblock %}
+{% block content %}
+  {% with v=reservation.venue b=reservation.venue.building %}
+    <h1>Reservation saved</h1>
+
+  <table class="details">
+    <tbody>
+      <tr>
+        <th scope="row">Reservation number</th>
+        <td>{{ reservation.reservation_id }}</td>
+      </tr>
+      <tr>
+        <th scope="row">Venue</th>
+        <td>{{ v.venue_name }} ({{ v.venue_type }})</td>
+      </tr>
+      <tr>
+        <th scope="row">Location</th>
+        <td>{{ b.building_name }}, {{ v.floor }}<br>{{ b.street }}, {{ b.district }}, {{ b.city }}</td>
+      </tr>
+      <tr>
+        <th scope="row">Participants</th>
+        <td>{{ reservation.participant_count }}</td>
+      </tr>
+      <tr>
+        <th scope="row">From</th>
+        <td>{{ reservation.start_date_time|date:"M j, Y, g:i A" }}</td>
+      </tr>
+      <tr>
+        <th scope="row">To</th>
+        <td>{{ reservation.end_date_time|date:"M j, Y, g:i A" }}</td>
+      </tr>
+      <tr>
+        <th scope="row">Agent</th>
+        <td>{% for a in v.assignments.all %}{{ a.employee }}{% if not forloop.last %}, {% endif %}{% empty %}Not assigned yet{% endfor %}</td>
+      </tr>
+    </tbody>
+  </table>
+  {% endwith %}
+  <p class="aside"><a href="{% url 'home' %}">See all my reservations</a></p>
+{% endblock %}

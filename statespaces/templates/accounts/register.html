@@ -1,13 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Register</title></head>
-<body>
-  <h1>Register</h1>
+{% extends 'statespaces/base.html' %}
+{% block title %}Register{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+  <h1>Create your account</h1>
+  <p class="subtitle">You'll get a Customer ID to log in with.</p>
   <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Create account</button>
   </form>
-  <p>Already registered? <a href="{% url 'login' %}">Log in</a></p>
-</body>
-</html>
+  <p class="subtitle" style="margin-top:20px">Already registered? <a href="{% url 'login' %}">Log in</a></p>
+{% endblock %}

@@ -1,22 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head><meta charset="utf-8"><title>Login</title></head>
-<body>
-  <h1>Login</h1>
-
-  {% if messages %}
-    <ul>
-        {% for message in messages %}
-            <li>{{ message }}</li>
-        {% endfor %}
-    </ul>
-  {% endif %}
-
+{% extends 'statespaces/base.html' %}
+{% block title %}Login{% endblock %}
+{% block main_class %}narrow{% endblock %}
+{% block content %}
+  <h1>Welcome back ☁</h1>
+  <p class="subtitle">Log in with your Customer ID.</p>
   <form method="post">
     {% csrf_token %}
     {{ form.as_p }}
     <button type="submit">Log in</button>
   </form>
-  <p>No account yet? <a href="{% url 'register' %}">Register</a></p>
-</body>
-</html>
+  <p class="subtitle" style="margin-top:20px">No account yet? <a href="{% url 'register' %}">Register</a></p>
+{% endblock %}
