@@ -16,6 +16,7 @@
           <th scope="col">From</th>
           <th scope="col">To</th>
           <th scope="col">Agent</th>
+          <th scope="col"></th>
         </tr>
       </thead>
       <tbody>
@@ -28,9 +29,16 @@
           <td class="when">{{ r.start_date_time|date:"M j, Y, g:i A" }}</td>
           <td class="when">{{ r.end_date_time|date:"M j, Y, g:i A" }}</td>
           <td>{% for a in r.venue.assignments.all %}{{ a.employee }}{% if not forloop.last %}, {% endif %}{% empty %}Not assigned yet{% endfor %}</td>
+          <td>
+            <form method="post" action="{% url 'reservation_delete' r.pk %}"
+                  onsubmit="return confirm('Delete this reservation for {{ r.venue.venue_name|escapejs }}?');">
+              {% csrf_token %}
+              <button type="submit" class="btn-danger">Delete</button>
+            </form>
+          </td>
         </tr>
         {% empty %}
-        <tr><td colspan="7" class="empty">No reservations yet. <a href="{% url 'reserve' %}">Reserve a venue</a> to get started.</td></tr>
+        <tr><td colspan="8" class="empty">No reservations yet. <a href="{% url 'reserve' %}">Reserve a venue</a> to get started.</td></tr>
         {% endfor %}
       </tbody>
     </table>
