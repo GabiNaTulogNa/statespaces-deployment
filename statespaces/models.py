@@ -13,6 +13,7 @@ class Customer(models.Model):
     last_name = models.CharField(max_length=255)
     first_name = models.CharField(max_length=255)
     middle_initial = models.CharField(max_length=1, blank=True)
+    location = models.CharField(max_length=255)
     birth_date = models.DateField()
 
     class Meta:
@@ -67,7 +68,6 @@ class Venue(models.Model):
     capacity = models.IntegerField()
     floor = models.CharField(max_length=5)          # e.g. 'GF', '5F', '6F'
     in_use = models.BooleanField(default=False)
-    fully_booked = models.BooleanField(default=False)
     building = models.ForeignKey(
         Building, on_delete=models.RESTRICT, related_name='venues')
 

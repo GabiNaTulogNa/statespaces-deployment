@@ -33,6 +33,9 @@ class Command(BaseCommand):
         for key, name, street, district in [
             ('revana', 'Revana Peak', '81st Street', '3rd District'),
             ('mavia', 'Mavia Center', 'Maker Street', '4th District'),
+            ('solara', 'Solara Tower', '12th Avenue', '1st District'),
+            ('verdant', 'Verdant Hub', 'Garden Road', '2nd District'),
+            ('orion', 'Orion Plaza', 'Harbor Lane', '5th District'),
         ]:
             B[key] = Building.objects.create(
                 building_name=name, street=street, district=district,
@@ -45,6 +48,27 @@ class Command(BaseCommand):
             ('pantry', 'White Table Pantry', 'Pantry', 'revana', '5F', 82, 59),
             ('maestro', 'Maestro Cuisina', 'Banquet hall', 'revana', 'GF', 69, 48),
             ('lancasteria', 'Lancasteria Study Halls', 'Study area', 'mavia', '2F', 67, 2),
+            # Revana Peak (extra)
+            ('cassia', 'Cassia Function Room', 'Function room', 'revana', '7F', 120, 70),
+            # Mavia Center (extra)
+            ('sagitta', 'Sagitta Meeting Room', 'Meeting room', 'mavia', '3F', 26, 12),
+            ('pavo', 'Pavo Computer Lab', 'Computer workstations', 'mavia', '1F', 110, 40),
+            ('ursa', 'Ursa Banquet Hall', 'Banquet hall', 'mavia', 'GF', 150, 100),
+            # Solara Tower
+            ('aurora', 'Aurora Conference Hall', 'Conference hall', 'solara', '10F', 210, 120),
+            ('zenith', 'Zenith Boardroom', 'Meeting room', 'solara', '12F', 45, 14),
+            ('horizon', 'Horizon Lounge', 'Lounge', 'solara', 'GF', 90, 40),
+            ('nimbus', 'Nimbus Training Room', 'Training room', 'solara', '8F', 70, 30),
+            # Verdant Hub
+            ('fern', 'Fern Studio', 'Studio', 'verdant', '2F', 55, 20),
+            ('canopy', 'Canopy Garden Terrace', 'Outdoor terrace', 'verdant', 'RF', 180, 80),
+            ('moss', 'Moss Study Nook', 'Study area', 'verdant', '1F', 25, 4),
+            ('bamboo', 'Bamboo Workshop', 'Workshop', 'verdant', '3F', 100, 35),
+            # Orion Plaza
+            ('polaris', 'Polaris Auditorium', 'Auditorium', 'orion', '4F', 320, 250),
+            ('vega', 'Vega Meeting Room', 'Meeting room', 'orion', '3F', 28, 10),
+            ('lyra', 'Lyra Music Room', 'Music room', 'orion', '2F', 40, 12),
+            ('altair', 'Altair Computer Lab', 'Computer workstations', 'orion', '5F', 130, 45),
         ]:
             V[key] = Venue.objects.create(
                 venue_name=name, venue_type=vtype, building=B[bkey],
@@ -88,17 +112,17 @@ class Command(BaseCommand):
             renovation_description='')
 
         C = {}
-        for last, first, mi, birth in [
-            ('Reyes', 'Colleen', 'L', date(2002, 7, 17)),
-            ('Linchangco', 'Ricki Rose', 'B', date(2005, 1, 30)),
-            ('Lovenia', 'Frederick Fil', 'A', date(2005, 2, 27)),
-            ('Martin', 'Nathan Gabryll', 'C', date(2005, 3, 24)),
-            ('Torres', 'Sofia Dion', 'Y', date(2005, 4, 20)),
-            ('Watanabe', 'Yuuki Watanabe', 'S', date(2005, 5, 17)),
+        for last, first, mi, birth, loc in [
+            ('Reyes', 'Colleen', 'L', date(2002, 7, 17), 'Metro'),
+            ('Linchangco', 'Ricki Rose', 'B', date(2005, 1, 30), 'Metro'),
+            ('Lovenia', 'Frederick Fil', 'A', date(2005, 2, 27), 'Metro'),
+            ('Martin', 'Nathan Gabryll', 'C', date(2005, 3, 24), 'Pasig City'),
+            ('Torres', 'Sofia Dion', 'Y', date(2005, 4, 20), 'Taguig City'),
+            ('Watanabe', 'Yuuki Watanabe', 'S', date(2005, 5, 17), 'Manila'),
         ]:
             c = Customer.objects.create(
                 last_name=last, first_name=first,
-                middle_initial=mi, birth_date=birth)
+                middle_initial=mi, birth_date=birth, location=loc)
             c.user = User.objects.create_user(
                 username=str(c.customer_id), password='password123')
             c.save()
@@ -135,4 +159,4 @@ class Command(BaseCommand):
         Venue.objects.all().delete()
         Employee.objects.all().delete()
         Building.objects.all().delete()
-        User.objects.filter(customer__isnull=False).delete()   
+        User.objects.filter(customer__isnull=False).delete()

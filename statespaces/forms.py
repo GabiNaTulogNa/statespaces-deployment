@@ -11,8 +11,10 @@ class RegisterForm(UserCreationForm):
     middle_initial = forms.CharField(max_length=1)
     last_name = forms.CharField(max_length=255)
     birth_date = forms.DateField(widget=forms.DateInput(attrs={'type': 'date'}))
+    location = forms.CharField(max_length=255)
 
-    field_order = ['first_name', 'middle_initial', 'last_name', 'birth_date', 'password1', 'password2']
+    field_order = ['first_name', 'middle_initial', 'last_name', 'birth_date', 'location',
+                   'password1', 'password2']
 
     class Meta(UserCreationForm.Meta):
         model = User
@@ -24,6 +26,7 @@ class RegisterForm(UserCreationForm):
             middle_initial=self.cleaned_data['middle_initial'],
             last_name=self.cleaned_data['last_name'],
             birth_date=self.cleaned_data['birth_date'],
+            location=self.cleaned_data['location'],
         )
         customer.user = User.objects.create_user(
             username=str(customer.customer_id),
@@ -64,7 +67,6 @@ def available_venues(start, end, building=None):
 
 
 class VenueSearchForm(forms.Form):
-    """Step 1: building (optional) + time slot."""
     building = forms.ModelChoiceField(
         queryset=Building.objects.order_by('building_name'),
         required=False, empty_label='Any building')
@@ -94,9 +96,7 @@ class HiddenDateTimeInput(forms.DateTimeInput):
 
 
 class ReservationForm(forms.ModelForm):
-    """Step 2: pick one of the available venues. The time slot is carried over."""
     participant_count = forms.IntegerField(min_value=1, label='Number of participants')
-
     class Meta:
         model = Reservation
         fields = ['venue', 'participant_count', 'start_date_time', 'end_date_time']
