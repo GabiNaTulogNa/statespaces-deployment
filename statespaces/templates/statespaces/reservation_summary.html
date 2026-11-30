@@ -3,7 +3,7 @@
 {% block content %}
   <h1 class="venue-title">Venue Reservation Summary</h1>
   <p class="lede">Customer: {{ customer.last_name }}, {{ customer.first_name }}{% if customer.middle_initial %} {{ customer.middle_initial }}.{% endif %} <br>
-    Birth Date: {{ customer.birth_date|date:"F j, Y" }}</p>
+    Birth Date: {{ customer.birth_date|date:"F j, Y" }} <br> Location: {{ customer.location }} </p>
 
   <div class="ledger-wrap">
     <table class="ledger">

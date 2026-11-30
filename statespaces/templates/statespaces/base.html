@@ -9,13 +9,15 @@
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'statespaces/style.css' %}">
 </head>
-<body>
+<body class="{% if user.is_authenticated %}with-sidebar{% endif %}">
+  {% url 'home' as home_url %}
+  {% url 'reserve' as reserve_url %}
   <header class="nav">
-    <a class="brand" href="{% url 'home' %}">State Spaces</a>
+    <a class="brand" href="{{ home_url }}">State Spaces</a>
     {% if user.is_authenticated %}
     <nav class="nav-links">
-      <a href="{% url 'home' %}">My Reservations</a>
-      <a href="{% url 'reserve' %}">Reserve a Venue</a>
+      <a href="{{ home_url }}" {% if request.path == home_url %}class="active"{% endif %}>My Reservations</a>
+      <a href="{{ reserve_url }}" {% if request.path == reserve_url %}class="active"{% endif %}>Reserve a Venue</a>
       <form method="post" action="{% url 'logout' %}">
         {% csrf_token %}
         <button type="submit">Log out</button>
@@ -24,16 +26,18 @@
     {% endif %}
   </header>
 
-  {% if messages %}
-  <div class="messages">
-    {% for message in messages %}
-      <div class="msg {{ message.tags }}">{{ message }}</div>
-    {% endfor %}
-  </div>
-  {% endif %}
+  <div class="content">
+    {% if messages %}
+    <div class="messages">
+      {% for message in messages %}
+        <div class="msg {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+    {% endif %}
 
-  <main class="{% block main_class %}{% endblock %}">
-    {% block content %}{% endblock %}
-  </main>
+    <main class="{% block main_class %}{% endblock %}">
+      {% block content %}{% endblock %}
+    </main>
+  </div>
 </body>
 </html>
