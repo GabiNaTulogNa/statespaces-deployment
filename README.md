@@ -23,13 +23,24 @@ source .venv/bin/activate     # For macOS/Linux
 pip install -r requirements.txt
 ```
 
-## Setup Local Database
+## Setup .env File
 
-As 'db.sqlite3' is in '.gitignore', each person creates their own local database 
+The .env file requires several fields. 
+For DATABASE_URL, use own database URL or inquire group for url.
+
+```bash
+SECRET_KEY=any-long-random-string
+DEBUG=True
+DATABASE_URL=postgresql://USER:PASSWORD@HOST/neondb?sslmode=require
+```
+## Migrate and Populate
+
+If using a different database, migrate the models
+Then use seed_data to populate
 
 ```bash
 python manage.py migrate
-python manage.py createsuperuser
+python manage.py seed_data
 ```
 
 # Run
