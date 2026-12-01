@@ -33,9 +33,9 @@ class Command(BaseCommand):
         for key, name, street, district in [
             ('revana', 'Revana Peak', '81st Street', '3rd District'),
             ('mavia', 'Mavia Center', 'Maker Street', '4th District'),
-            ('solara', 'Solara Tower', '12th Avenue', '1st District'),
-            ('verdant', 'Verdant Hub', 'Garden Road', '2nd District'),
-            ('orion', 'Orion Plaza', 'Harbor Lane', '5th District'),
+            ('CTC', 'CTC', 'Katipunan Avenue', '1st District'),
+            ('BEL', 'Bellarmine', 'University Road', '2nd District'),
+            ('gonz', 'Gonzaga Building', 'Katipunan Avenue', '5th District'),
         ]:
             B[key] = Building.objects.create(
                 building_name=name, street=street, district=district,
@@ -48,27 +48,27 @@ class Command(BaseCommand):
             ('pantry', 'White Table Pantry', 'Pantry', 'revana', '5F', 82, 59),
             ('maestro', 'Maestro Cuisina', 'Banquet hall', 'revana', 'GF', 69, 48),
             ('lancasteria', 'Lancasteria Study Halls', 'Study area', 'mavia', '2F', 67, 2),
-            # Revana Peak (extra)
-            ('cassia', 'Cassia Function Room', 'Function room', 'revana', '7F', 120, 70),
-            # Mavia Center (extra)
-            ('sagitta', 'Sagitta Meeting Room', 'Meeting room', 'mavia', '3F', 26, 12),
-            ('pavo', 'Pavo Computer Lab', 'Computer workstations', 'mavia', '1F', 110, 40),
-            ('ursa', 'Ursa Banquet Hall', 'Banquet hall', 'mavia', 'GF', 150, 100),
-            # Solara Tower
-            ('aurora', 'Aurora Conference Hall', 'Conference hall', 'solara', '10F', 210, 120),
-            ('zenith', 'Zenith Boardroom', 'Meeting room', 'solara', '12F', 45, 14),
-            ('horizon', 'Horizon Lounge', 'Lounge', 'solara', 'GF', 90, 40),
-            ('nimbus', 'Nimbus Training Room', 'Training room', 'solara', '8F', 70, 30),
-            # Verdant Hub
-            ('fern', 'Fern Studio', 'Studio', 'verdant', '2F', 55, 20),
-            ('canopy', 'Canopy Garden Terrace', 'Outdoor terrace', 'verdant', 'RF', 180, 80),
-            ('moss', 'Moss Study Nook', 'Study area', 'verdant', '1F', 25, 4),
-            ('bamboo', 'Bamboo Workshop', 'Workshop', 'verdant', '3F', 100, 35),
-            # Orion Plaza
-            ('polaris', 'Polaris Auditorium', 'Auditorium', 'orion', '4F', 320, 250),
-            ('vega', 'Vega Meeting Room', 'Meeting room', 'orion', '3F', 28, 10),
-            ('lyra', 'Lyra Music Room', 'Music room', 'orion', '2F', 40, 12),
-            ('altair', 'Altair Computer Lab', 'Computer workstations', 'orion', '5F', 130, 45),
+            # Revana Peak
+            ('martin', 'Martin Function Room', 'Function room', 'revana', '7F', 120, 70),
+            # Mavia Center
+            ('torres', 'Torres Meeting Room', 'Meeting room', 'mavia', '3F', 26, 12),
+            ('aguinaldo', 'Aguinaldo Computer Lab', 'Computer workstations', 'mavia', '1F', 110, 40),
+            ('lovenia', 'Lovenia Banquet Hall', 'Banquet hall', 'mavia', 'GF', 150, 100),
+            # CTC
+            ('rizal', 'Rizal Conference Hall', 'Conference hall', 'CTC', '10F', 210, 120),
+            ('lorenzo', 'Lorenzo Boardroom', 'Meeting room', 'CTC', '12F', 45, 14),
+            ('horizon', 'Horizon Lounge', 'Lounge', 'CTC', 'GF', 90, 40),
+            ('watanabe', 'Watanabe Training Room', 'Training room', 'CTC', '8F', 70, 30),
+            # Bellarmine
+            ('delacruz', 'Dela Cruz Studio', 'Studio', 'BEL', '2F', 55, 20),
+            ('canopy', 'Canopy Garden Terrace', 'Outdoor terrace', 'BEL', 'RF', 180, 80),
+            ('moss', 'Moss Study Nook', 'Study area', 'BEL', '1F', 25, 4),
+            ('bamboo', 'Bamboo Workshop', 'Workshop', 'BEL', '3F', 100, 35),
+            # Gonzaga Building
+            ('polaris', 'Polaris Auditorium', 'Auditorium', 'gonz', '4F', 320, 250),
+            ('vega', 'Vega Meeting Room', 'Meeting room', 'gonz', '3F', 28, 10),
+            ('lyra', 'Lyra Music Room', 'Music room', 'gonz', '2F', 40, 12),
+            ('altair', 'Altair Computer Lab', 'Computer workstations', 'gonz', '5F', 130, 45),
         ]:
             V[key] = Venue.objects.create(
                 venue_name=name, venue_type=vtype, building=B[bkey],

@@ -43,11 +43,6 @@ DATETIME_FORMAT = '%Y-%m-%dT%H:%M'
 
 
 def available_venues(start, end, building=None):
-    """Venues with no overlapping reservation and no renovation in [start, end].
-
-    Uses the same rules as Reservation.clean(), so anything returned here
-    will pass that validation.
-    """
     first_day = timezone.localtime(start).date()
     last_day = timezone.localtime(end).date()
 
