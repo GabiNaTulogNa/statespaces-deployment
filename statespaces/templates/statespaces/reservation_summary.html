@@ -3,7 +3,7 @@
 {% block content %}
   <h1 class="venue-title">Venue Reservation Summary</h1>
   <p class="lede">Customer: {{ customer.last_name }}, {{ customer.first_name }}{% if customer.middle_initial %} {{ customer.middle_initial }}.{% endif %} <br>
-    Birth Date: {{ customer.birth_date|date:"F j, Y" }} <br> Location: {{ customer.location }} </p>
+    Birth Date: {{ customer.birth_date|date:"F j, Y" }}</p>
 
   <div class="ledger-wrap">
     <table class="ledger">
@@ -16,20 +16,20 @@
           <th scope="col">From</th>
           <th scope="col">To</th>
           <th scope="col">Agent</th>
-          <th scope="col"></th>
+          <th scope="col"><span class="sr-only">Actions</span></th>
         </tr>
       </thead>
       <tbody>
         {% for r in reservations %}
         <tr>
-          <td><div class="venue-cell"><span>{{ r.venue.venue_name }}</span></div></td>
-          <td>{{ r.venue.venue_type }}</td>
-          <td>{{ r.venue.floor }}, {{ r.venue.building.building_name }}, {{ r.venue.building.street }}, {{ r.venue.building.district }}, {{ r.venue.building.city }}</td>
-          <td>{{ r.participant_count }}</td>
-          <td class="when">{{ r.start_date_time|date:"M j, Y, g:i A" }}</td>
-          <td class="when">{{ r.end_date_time|date:"M j, Y, g:i A" }}</td>
-          <td>{% for a in r.venue.assignments.all %}{{ a.employee }}{% if not forloop.last %}, {% endif %}{% empty %}Not assigned yet{% endfor %}</td>
-          <td>
+          <td data-label="Venue"><div class="venue-cell"><span>{{ r.venue.venue_name }}</span></div></td>
+          <td data-label="Type">{{ r.venue.venue_type }}</td>
+          <td data-label="Location">{{ r.venue.floor }}, {{ r.venue.building.building_name }}, {{ r.venue.building.street }}, {{ r.venue.building.district }}, {{ r.venue.building.city }}</td>
+          <td data-label="Participants">{{ r.participant_count }}</td>
+          <td data-label="From" class="when">{{ r.start_date_time|date:"M j, Y, g:i A" }}</td>
+          <td data-label="To" class="when">{{ r.end_date_time|date:"M j, Y, g:i A" }}</td>
+          <td data-label="Agent">{% for a in r.venue.assignments.all %}{{ a.employee }}{% if not forloop.last %}, {% endif %}{% empty %}Not assigned yet{% endfor %}</td>
+          <td class="actions">
             <form method="post" action="{% url 'reservation_delete' r.pk %}"
                   onsubmit="return confirm('Delete this reservation for {{ r.venue.venue_name|escapejs }}?');">
               {% csrf_token %}

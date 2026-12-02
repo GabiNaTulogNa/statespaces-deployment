@@ -277,3 +277,68 @@ body.with-sidebar .content {
   body.with-sidebar .nav-links a,
   body.with-sidebar .nav-links button[type=submit] { width: auto; }
 }
+
+/* Visually hidden text for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Reservations table: card layout on phones ---------- */
+@media (max-width: 720px) {
+  .ledger-wrap { overflow-x: visible; }
+
+  .ledger,
+  .ledger tbody,
+  .ledger tr,
+  .ledger td {
+    display: block;
+    width: 100%;
+  }
+
+  /* hide the header row visually; labels come from data-label instead */
+  .ledger thead {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .ledger tbody tr {
+    margin-bottom: 14px;
+    padding: 6px 16px;
+    background: var(--card);
+    border: 1.5px solid var(--line);
+    border-radius: 14px;
+  }
+  .ledger tbody tr:hover td { background: transparent; }
+
+  .ledger tbody tr td {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 9px 0;
+    text-align: right;
+    border-bottom: 1px solid var(--line);
+  }
+  .ledger tbody tr td:last-child { border-bottom: 0; }
+
+  .ledger td::before {
+    content: attr(data-label);
+    flex-shrink: 0;
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--accent);
+    text-align: left;
+  }
+
+  .ledger td.actions { justify-content: flex-end; }
+  .ledger td.actions::before { content: none; }
+
+  /* the "no reservations yet" row */
+  .ledger td.empty { display: block; text-align: center; }
+  .ledger td.empty::before { content: none; }
+}
